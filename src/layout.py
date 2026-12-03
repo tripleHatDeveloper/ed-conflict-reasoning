@@ -15,6 +15,13 @@ ZONES = [
     dict(name="ASSESS",     n=5,  q=True,  share=0.186, admit=0.15, note="Assessment Suite, 5 cubicles"),
 ]
 
+# Optional: the same probability of admission in every zone (the real data contain no information on zones)
+try:
+    from params import P as _P
+    if "admit_equal" in _P:
+        for _z in ZONES: _z["admit"] = float(_P["admit_equal"])
+except ImportError: pass
+
 def space_names(scale=1):
     names = []
     for z in ZONES:

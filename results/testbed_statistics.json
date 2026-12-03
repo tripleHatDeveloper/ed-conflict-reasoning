@@ -1,0 +1,90 @@
+{
+ "bays": 31,
+ "zones": 5,
+ "days": 7,
+ "arrivals_per_day": 391.0,
+ "patients_in_bays_per_day": 212.14285714285714,
+ "patients_in_corridor_spaces_per_day": 81.85714285714286,
+ "left_without_being_seen_per_day": 32.285714285714285,
+ "not_using_a_bay_per_day": 61.0,
+ "patients_present_mean": 68.64236111111111,
+ "patients_present_p95": 123.0,
+ "patients_present_max": 139,
+ "patients_in_bays_mean": 24.575396825396826,
+ "patients_in_bays_p90": 28.0,
+ "patients_in_bays_max": 31,
+ "patients_in_corridor_mean": 10.05406746031746,
+ "patients_in_corridor_max": 16,
+ "mean_occupancy_by_zone_type": {
+  "RESUS": 0.2119295634920635,
+  "MONITORING": 0.9153852513227513,
+  "EXAM_AMB": 0.8699570105820106,
+  "EXAM_CTR": 0.8436259920634921,
+  "ASSESS": 0.8297619047619048
+ },
+ "bay_occupancy": 0.7927547363031234,
+ "first_monitoring_area_without_available_bay": 0.8660714285714286,
+ "blocked_share_of_bay_slots": 0.050675243215565796,
+ "queue_mean": 30.11359126984127,
+ "queue_mean_by_day": [
+  29.666666666666668,
+  44.34375,
+  39.4375,
+  29.586805555555557,
+  18.947916666666668,
+  16.322916666666668,
+  32.489583333333336
+ ],
+ "queue_max": 85,
+ "observations_total": 128063,
+ "observations_by_source_and_label": {
+  "Sensors: bay presence": {
+   "correct": 59178,
+   "timing": 0,
+   "meaning": 0,
+   "granularity": 0,
+   "error": 1418,
+   "total": 60596
+  },
+  "Hospital record: bay assignment": {
+   "correct": 53281,
+   "timing": 1103,
+   "meaning": 910,
+   "granularity": 0,
+   "error": 965,
+   "total": 56259
+  },
+  "Coordinator: availability report": {
+   "correct": 3524,
+   "timing": 142,
+   "meaning": 0,
+   "granularity": 0,
+   "error": 150,
+   "total": 3816
+  },
+  "Sensors: queue count": {
+   "correct": 1768,
+   "timing": 0,
+   "meaning": 0,
+   "granularity": 0,
+   "error": 248,
+   "total": 2016
+  },
+  "Hospital record: queue count": {
+   "correct": 1323,
+   "timing": 439,
+   "meaning": 0,
+   "granularity": 0,
+   "error": 254,
+   "total": 2016
+  },
+  "Hospital record: zone census": {
+   "correct": 1582,
+   "timing": 0,
+   "meaning": 0,
+   "granularity": 1715,
+   "error": 63,
+   "total": 3360
+  }
+ }
+}

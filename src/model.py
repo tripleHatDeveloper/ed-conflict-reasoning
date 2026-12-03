@@ -30,13 +30,13 @@ def build(L, bays, a, b, est, aligned, queue=True, queue_full=False, objective=T
     q = {}; newocc = {}
     if queue:
         qb = [s for s in bays if L.queue_zone[L.zone_of[s]]]
-        for t in range(a, b + 1): q[t] = m.NewIntVar(0, 400, "")
+        for t in range(a, b + 1): q[t] = m.NewIntVar(0, int(400 * max(1.0, L.n_bays / 31.0)), "")
         for t in range(a, b):
             terms = []
             for s in qb:
                 v = m.NewBoolVar(""); m.AddBoolOr([v, occ[s, t+1].Not(), occ[s, t]]); newocc[s, t] = v; terms.append(v)
             if terms: m.Add(sum(terms) <= q[t])                                       # intake bounded by queue (valid relaxation)
-            m.Add(q[t+1] - q[t] <= max(P["Amax"], int(round(P["Amax"] * getattr(L, "scale", 1) / 6))))
+            m.Add(q[t+1] - q[t] <= P["Amax"] * max(1, int(getattr(L, "scale", 1))))      # at most Amax arrivals per slot and unit of the department
             if queue_full and terms: m.Add(q[t] - q[t+1] <= sum(terms) + P["Lw"])      # drop needs full intake sum
     keep = {}; weights = {}
     def lit(kind, s, t, v):

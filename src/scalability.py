@@ -4,6 +4,7 @@ that remains (unused time passes to later tiles), and 20% of the budget is kept 
 Global resolution: the budget is the time limit of the whole solve.
 Every solve is single threaded. Results are saved after each instance, and a stopped run continues where it stopped."""
 import argparse, os, sys, time, platform, datetime
+os.environ.setdefault("ED_SCALE_MODE", "bays")      # the comparison of 31 to 186 bays enlarges every zone
 import numpy as np, pandas as pd, ortools
 from ortools.sat.python import cp_model
 from sim import *; from resolve import *; from model import build, solve

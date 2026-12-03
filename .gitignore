@@ -2,3 +2,6 @@ outputs/
 __pycache__/
 *.pyc
 results/report.md
+*.xlsx
+data/ED_Real_Data*
+decisions/

@@ -15,7 +15,10 @@ PARAMS = [  # name, label, low and high multiplier of the default value, and how
     dict(name="arrival_intensity", label="Arrival intensity", lo=0.7, hi=1.3, how="arrival"),
     dict(name="length_of_stay", label="Length of stay", lo=0.8, hi=1.25, how="los"),
     dict(name="closure_rate", label="Bay closure rate", lo=0.5, hi=2.0, how="closure"),
-    dict(name="allowances", label="Alignment allowances of the framework", lo=0.5, hi=2.0, how="allow")]
+    dict(name="allowances", label="Alignment allowances of the framework", lo=0.5, hi=2.0, how="allow"),
+    dict(name="corridor_threshold", label="Wait before treatment in a corridor space", lo=0.5, hi=1.5, how="over_wait"),
+    dict(name="corridor_capacity", label="Corridor spaces per zone", lo=0.5, hi=1.5, how="over_cap"),
+    dict(name="queue_abandonment", label="Abandonment of the queue", lo=0.5, hi=2.0, how="abandon")]
 DRIFT0 = 0.012
 
 def world_args(levels):

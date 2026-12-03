@@ -38,7 +38,7 @@ def scalability_table(folder):
     return "\n".join(out) + "\n\n" + note
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default="results"); args = ap.parse_args(); folder = os.path.abspath(args.dir)
+    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default="outputs"); args = ap.parse_args(); folder = os.path.abspath(args.dir)
     if any(os.path.exists(os.path.join(folder, f"runs_{s}.csv")) for s in ("main", "stress", "oat", "lhs")):
         import report; here = os.getcwd(); os.chdir(folder)
         try: report.build(time.time(), dict(sens_step=4))

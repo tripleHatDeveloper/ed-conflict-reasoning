@@ -23,8 +23,9 @@ def check_small_comparison(results):
     w, df = S.make(1); L = w["L"]; T0 = SLOTS_DAY + 190; a = T0 - 23; sub = df[(df.t >= a) & (df.t <= T0)].reset_index(drop=True); ok = True; n = 0
     print("Re-running the comparison of global and local resolution for 31 bays ...", flush=True)
     for al in (False, True):
-        g = stored[(stored.method == "global") & (stored.aligned == al)].iloc[0]; R_, cg, st = resolve_global(L, sub, a, T0, al, tmax=300.0)
-        n += 1; ok &= close(cg, g.cost)
+        g = stored[(stored.method == "global") & (stored.aligned == al)].iloc[0]
+        if str(g.status) == "OPTIMAL": R_, cg, st = resolve_global(L, sub, a, T0, al, tmax=300.0); n += 1; ok &= close(cg, g.cost)
+        else: print(f"  (global resolution reached its time limit in the stored run for aligned={al}, so its weight is not compared)")
         for m in (3, 6, 9):
             l = stored[(stored.method == "local") & (stored.aligned == al) & (stored.margin == m)].iloc[0]; Rl, stats = S.local_budget(L, sub, a, T0, al, kt=m, budget=300.0)
             n += 1; same = close(cost_of(sub, Rl, al), l.cost); ok &= same

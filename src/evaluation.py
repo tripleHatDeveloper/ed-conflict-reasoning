@@ -1,7 +1,7 @@
 """Fusion strategies, one run of the evaluation for a given seed and set of assumptions, and the resulting metrics.
 S1 applies the aggregator of the framework to all observations. S2 (repair), S3 (preserve) and S4 (full framework) are the three configurations.
 S5 is a Bayesian filter and S6 evidential fusion; neither removes observations."""
-import time, numpy as np, pandas as pd
+import os, time, numpy as np, pandas as pd
 import sim, model
 from sim import *
 from resolve import *
@@ -182,5 +182,12 @@ def run_task(t):
     t0 = time.time(); w, df, tab = setup_run(t["seed"], days=t.get("days", 8), fs=t.get("fs", 1.0), surge=tuple(t.get("surge", ())), assume=t.get("assume"), allow_scale=t.get("allow_scale", 1.0), drift=t.get("drift"))
     res = run_decisions(w, df, step_sub=t.get("step_sub", 1)); ndays = len({r["t0"] // SLOTS_DAY for r in res})
     row = metrics(w, df, res, with_pred=bool(t.get("pred")) and ndays >= 4); row.update(key=t["key"], stage=t["stage"], seed=t["seed"], run_seconds=time.time() - t0)
+    D = SLOTS_DAY; occ_, blk_, q_, corr_ = w["occ"][:, D:], w["blk"][:, D:], np.array(w["q"])[D:], np.asarray(w["corr"])[:, D:]; mon = w["L"].bays_of[1]
+    row.update(world_arrivals_per_day=float(np.asarray(w["arr"])[D:].sum() / (w["days"] - 1)), world_bay_occupancy=float(occ_.mean()), world_blocked_share=float(blk_.mean()), world_queue_mean=float(q_.mean()), world_queue_max=int(q_.max()),
+               world_corridor_mean=float(corr_.sum(0).mean()), world_monitoring_full=float(((occ_[mon] == 0) & (blk_[mon] == 0)).sum(0).__eq__(0).mean()), world_left_per_day=float(sum(1 for p in w["aband"] if p[0] >= D) / (w["days"] - 1)))
+    if t["stage"] in ("main", "stress"):          # everything needed to recompute every measure offline, so that the run never has to be repeated
+        import gzip, pickle; os.makedirs("decisions", exist_ok=True)
+        with gzip.open(os.path.join("decisions", t["key"] + ".pkl.gz"), "wb", compresslevel=4) as fh:
+            pickle.dump(dict(key=t["key"], seed=t["seed"], observations=df, decisions=res, occ=w["occ"], blk=w["blk"], queue=np.array(w["q"]), corridor=np.asarray(w["corr"]), stays=w["stays"], placed=w["pat"], left=w["aband"], not_using_bay=w["nonbay"], arrivals=np.asarray(w["arr"]), weights=tab), fh, protocol=4)
     for k, v in (t.get("levels") or {}).items(): row["lv_" + k] = v
     set_assumptions(); return row
